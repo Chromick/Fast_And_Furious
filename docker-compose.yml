@@ -40,5 +40,14 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672"
+  frontend:
+    build: ./frontend
+    container_name: transflow_frontend
+    depends_on:
+      - app
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    ports:
+      - "5173:5173"
 volumes:
   mongo_data:
